@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="el" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Triple Double Analytics | Στατιστικά, Shot Charts & AI Scouting για το Commercial League</title>
+
+  <!-- Meta SEO & OpenGraph -->
+  <meta name="description" content="Ανεξάρτητη native Android εφαρμογή στατιστικής ανάλυσης, shot charts και AI scouting για το Commercial League. Κατεβάστε το APK απευθείας από το GitHub Releases.">
+  <meta name="keywords" content="Triple Double Analytics, Commercial League, Στατιστικά Μπάσκετ, Shot Chart, Box Score, AI Scouting, Gemini Nano, Android APK">
+  <meta name="author" content="BoxLab">
+  <link rel="canonical" href="https://tripledouble.boxlab.gr/">
+
+  <meta property="og:title" content="Triple Double Analytics — Commercial League Stats & AI Scouting">
+  <meta property="og:description" content="Ζωντανοί αγώνες, διαδραστικά shot charts, Per 40' metrics, Dean Oliver Four Factors και on-device AI scouting σε μία γρήγορη Android εφαρμογή.">
+  <meta property="og:image" content="https://tripledouble.boxlab.gr/assets/feature_banner.jpg">
+  <meta property="og:url" content="https://tripledouble.boxlab.gr/">
+  <meta property="og:type" content="website">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/app_icon.png">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            mint: {
+              400: '#34f5cd',
+              500: '#03e5b7',
+              600: '#00b892'
+            },
+            court: {
+              500: '#ff6d00',
+              600: '#e65100'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Telemetry Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="bg-[#070b14] text-slate-100 antialiased selection:bg-[#03e5b7] selection:text-slate-950 relative">
+
+  <!-- FLOATING NAVIGATION BAR -->
+  <div class="fixed top-4 left-0 right-0 z-50 px-4 sm:px-6 lg:px-8">
+    <nav class="max-w-7xl mx-auto floating-nav rounded-2xl px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16">
+
+        <!-- Brand -->
+        <a href="#hero" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl overflow-hidden border border-[#03e5b7]/35 shadow-lg shadow-[#03e5b7]/15 group-hover:scale-105 transition-transform">
+            <img src="assets/app_icon.png" alt="Triple Double Analytics Icon" class="w-full h-full object-cover">
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-base sm:text-lg font-extrabold tracking-tight text-white">Triple Double</span>
+              <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-md bg-[#03e5b7]/15 text-[#03e5b7] border border-[#03e5b7]/30">Analytics</span>
+            </div>
+            <p class="text-[11px] text-slate-400 font-medium leading-none mt-0.5">Commercial League • Android</p>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <div class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+          <a href="#features" class="hover:text-[#03e5b7] transition-colors">Δυνατότητες</a>
+          <a href="#screens" class="hover:text-[#03e5b7] transition-colors">Οθόνες</a>
+          <a href="#changelog" class="hover:text-[#03e5b7] transition-colors">Εκδόσεις</a>
+          <a href="#install" class="hover:text-[#03e5b7] transition-colors">Εγκατάσταση</a>
+          <a href="#specs" class="hover:text-[#03e5b7] transition-colors">Προδιαγραφές</a>
+          <a href="#faq" class="hover:text-[#03e5b7] transition-colors">FAQ</a>
+        </div>
+
+        <!-- Desktop Download CTA -->
+        <div class="hidden md:flex items-center gap-3">
+          <a href="#" class="btn-view-releases text-xs font-semibold text-slate-300 hover:text-white px-3 py-2 rounded-xl border border-slate-800 hover:border-slate-700 transition-colors">
+            GitHub
+          </a>
+          <a href="#" class="btn-download-apk inline-flex items-center gap-2 bg-[#03e5b7] hover:bg-[#34f5cd] text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg shadow-[#03e5b7]/20 transition-all hover:scale-[1.02]">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+            </svg>
+            <span>Λήψη APK</span>
+            <span class="badge-version-text font-mono text-[11px] bg-slate-950/15 px-1.5 py-0.5 rounded">v0.9.2</span>
+          </a>
+        </div>
+
+        <!-- Mobile Toggle -->
+        <button id="mobileMenuBtn" type="button" class="lg:hidden text-slate-300 hover:text-white p-2 rounded-xl bg-slate-800/70 border border-slate-700/60" aria-label="Άνοιγμα μενού" aria-expanded="false">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+
+      </div>
+
+      <!-- Mobile Dropdown -->
+      <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-800/80 py-4 space-y-2.5">
+        <a href="#features" class="block text-sm font-medium text-slate-300 hover:text-[#03e5b7] py-1.5">Δυνατότητες</a>
+        <a href="#screens" class="block text-sm font-medium text-slate-300 hover:text-[#03e5b7] py-1.5">Οθόνες Εφαρμογής</a>
+        <a href="#changelog" class="block text-sm font-medium text-slate-300 hover:text-[#03e5b7] py-1.5">Τελευταία Έκδοση &amp; Changelog</a>
+        <a href="#install" class="block text-sm font-medium text-slate-300 hover:text-[#03e5b7] py-1.5">Οδηγός Εγκατάστασης</a>
+        <a href="#specs" class="block text-sm font-medium text-slate-300 hover:text-[#03e5b7] py-1.5">Τεχνικές Προδιαγραφές</a>
+        <a href="#faq" class="block text-sm font-medium text-slate-300 hover:text-[#03e5b7] py-1.5">Συχνές Ερωτήσεις</a>
+        <div class="pt-2">
+          <a href="#" class="btn-download-apk flex items-center justify-center gap-2 w-full bg-[#03e5b7] text-slate-950 font-extrabold py-3 rounded-xl">
+            <span>Κατέβασμα APK (<span class="badge-version-text">v0.9.2</span>)</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- HERO SECTION -->
+  <header id="hero" class="relative pt-32 pb-20 md:pt-36 md:pb-28 court-telemetry-bg border-b border-slate-800/70 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+        <!-- Left Copy & Live Release Card -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+
+          <!-- Live Release Pill -->
+          <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 bg-slate-900/90 border border-[#03e5b7]/30 px-3.5 py-1.5 rounded-full mb-6">
+            <span class="w-2 h-2 rounded-full bg-[#03e5b7] animate-pulse"></span>
+            <span class="text-xs font-semibold text-[#03e5b7]">Commercial League Analytics</span>
+            <span class="text-slate-600">•</span>
+            <span class="text-xs font-mono text-slate-300">Release <strong class="badge-version-text text-white">v0.9.2</strong></span>
+            <span class="text-slate-600 hidden sm:inline">•</span>
+            <span class="release-date-text text-xs text-slate-400 hidden sm:inline">22 Νοε 2026</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12] mb-6 text-white">
+            Στατιστική ευφυΐα <br class="hidden sm:inline">
+            <span class="text-gradient-mint">σε κάθε σουτ</span> &amp; <br class="hidden sm:inline">
+            κάθε κατοχή.
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+            Η ανεξάρτητη Android εφαρμογή για το πρωτάθλημα <strong class="text-white">Commercial League</strong>. Live αγώνες, διαδραστικά <span class="text-[#03e5b7] font-semibold">Shot Charts</span>, NBA-style Box Scores, Per 40' αναλύσεις, Dean Oliver Four Factors και <span class="text-[#ff6d00] font-semibold">AI Scouting</span> στη συσκευή σας.
+          </p>
+
+          <!-- Live Release Download Box -->
+          <div class="bento-card rounded-3xl p-4 sm:p-5 max-w-2xl mx-auto lg:mx-0 mb-7">
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+              <div class="text-left">
+                <div class="flex items-center gap-2 text-xs text-slate-400 mb-1">
+                  <span class="uppercase tracking-wider font-bold text-[#03e5b7]">Latest GitHub Release</span>
+                  <span class="font-mono bg-slate-800 text-slate-200 px-2 py-0.5 rounded badge-version-text">v0.9.2</span>
+                  <span class="apk-size-text font-mono text-slate-400">~15 MB</span>
+                </div>
+                <p class="apk-filename-text font-mono text-xs sm:text-sm text-slate-200 truncate max-w-[290px] sm:max-w-xs">
+                  triple-double-v0.9.2-github.apk
+                </p>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 flex-shrink-0">
+                <a href="#" class="btn-download-apk btn-mint-glow inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-[#03e5b7] to-cyan-400 hover:from-[#34f5cd] hover:to-cyan-300 text-slate-950 font-extrabold text-sm px-6 py-3.5 rounded-2xl transition-all hover:scale-[1.02]">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                  </svg>
+                  <span>Λήψη APK</span>
+                </a>
+                <a href="#changelog" class="inline-flex items-center justify-center gap-1.5 bg-slate-800/90 hover:bg-slate-700/80 border border-slate-700 text-slate-200 font-semibold text-sm px-4 py-3.5 rounded-2xl transition-colors">
+                  <span>Τι νέο υπάρχει</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trust Pills -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2.5 text-xs text-slate-400">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#03e5b7]"></span>
+              Android 12+ (API 31+)
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#ff6d00]"></span>
+              Gemini Nano &amp; Algorithmic AI
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+              Αυτόματες Ενημερώσεις GitHub
+            </span>
+            <a href="https://boxlab.gr/privacy-tripledouble" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-slate-300 hover:text-[#03e5b7] underline decoration-slate-700 underline-offset-4 transition-colors">
+              Πολιτική Απορρήτου
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Interactive 6-Screen Stage -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div id="heroStageWrapper" class="w-full max-w-[360px]">
+
+            <!-- Stage Selector Pills -->
+            <div class="flex flex-wrap justify-center gap-1.5 mb-3.5">
+              <button type="button" class="stage-tab-btn text-[11px] px-2.5 py-1 rounded-lg border border-slate-800 bg-[#03e5b7] text-slate-950 font-bold transition-all">Shot Chart</button>
+              <button type="button" class="stage-tab-btn text-[11px] px-2.5 py-1 rounded-lg border border-slate-800 bg-slate-900/80 text-slate-300 transition-all">Live</button>
+              <button type="button" class="stage-tab-btn text-[11px] px-2.5 py-1 rounded-lg border border-slate-800 bg-slate-900/80 text-slate-300 transition-all">H2H</button>
+              <button type="button" class="stage-tab-btn text-[11px] px-2.5 py-1 rounded-lg border border-slate-800 bg-slate-900/80 text-slate-300 transition-all">Team Stats</button>
+              <button type="button" class="stage-tab-btn text-[11px] px-2.5 py-1 rounded-lg border border-slate-800 bg-slate-900/80 text-slate-300 transition-all">Βαθμολογία</button>
+              <button type="button" class="stage-tab-btn text-[11px] px-2.5 py-1 rounded-lg border border-slate-800 bg-slate-900/80 text-slate-300 transition-all">Αποτελέσματα</button>
+            </div>
+
+            <!-- Bezel-less Poster Frame -->
+            <div class="hero-stage aspect-[9/16]">
+              <img id="heroStageImg" src="assets/screen_shotchart.jpg" alt="Shot Chart - Triple Double Analytics" class="stage-slide w-full h-full object-cover" loading="eager">
+
+              <!-- Overlay Controls -->
+              <button id="stagePrevBtn" type="button" aria-label="Προηγούμενη οθόνη" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-950/70 hover:bg-slate-950/90 border border-slate-700/70 text-white flex items-center justify-center backdrop-blur-md transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"/>
+                </svg>
+              </button>
+              <button id="stageNextBtn" type="button" aria-label="Επόμενη οθόνη" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-950/70 hover:bg-slate-950/90 border border-slate-700/70 text-white flex items-center justify-center backdrop-blur-md transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7"/>
+                </svg>
+              </button>
+
+              <!-- Bottom Caption Bar -->
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950 via-slate-950/85 to-transparent px-4 pt-8 pb-3.5">
+                <span id="heroStageBadge" class="inline-block text-[10px] font-mono font-bold uppercase tracking-wider text-[#03e5b7] mb-0.5">01 • Χάρτης Σουτ</span>
+                <p id="heroStageCaption" class="text-xs text-slate-200 leading-snug">Κατανομή πόντων &amp; ευστοχία ανά ζώνη στο παρκέ</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- METRICS TELEMETRY STRIP -->
+  <section class="bg-[#0b1120] border-b border-slate-800/80 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-6 text-center">
+        <div>
+          <div class="text-2xl sm:text-3xl font-extrabold font-mono text-[#03e5b7]">20+</div>
+          <div class="text-xs text-slate-400 mt-1">Κατηγορίες Leaderboards</div>
+        </div>
+        <div>
+          <div class="text-2xl sm:text-3xl font-extrabold font-mono text-white">Per 40'</div>
+          <div class="text-xs text-slate-400 mt-1">Μέσοι Όροι, 40λεπτο &amp; Σύνολα</div>
+        </div>
+        <div>
+          <div class="text-2xl sm:text-3xl font-extrabold font-mono text-[#ff6d00]">4 Factors</div>
+          <div class="text-xs text-slate-400 mt-1">Μοντέλο Dean Oliver</div>
+        </div>
+        <div>
+          <div class="text-2xl sm:text-3xl font-extrabold font-mono text-sky-400">Gemini Nano</div>
+          <div class="text-xs text-slate-400 mt-1">On-Device AI Scouting</div>
+        </div>
+        <div class="col-span-2 md:col-span-1">
+          <div class="text-2xl sm:text-3xl font-extrabold font-mono text-emerald-400">0€</div>
+          <div class="text-xs text-slate-400 mt-1">Δωρεάν &amp; Χωρίς Διαφημίσεις</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENTO FEATURES SECTION -->
+  <section id="features" class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="max-w-3xl mb-14">
+        <span class="text-xs font-mono font-bold uppercase tracking-widest text-[#03e5b7]">ΔΥΝΑΤΟΤΗΤΕΣ ΠΡΩΤΑΘΛΗΜΑΤΟΣ</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-2">
+          Όλη η στατιστική εικόνα του <span class="text-gradient-fire">Commercial League</span> στο χέρι σας
+        </h2>
+        <p class="text-slate-400 text-base mt-3 leading-relaxed">
+          Σχεδιασμένη από το μηδέν με Jetpack Compose &amp; Material 3 για παίκτες, προπονητές και φίλους του μπάσκετ που θέλουν ουσιαστική ανάλυση πέρα από το τελικό σκορ.
+        </p>
+      </div>
+
+      <!-- Asymmetric Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+
+        <!-- Bento 1: Shot Chart (7 cols) -->
+        <div class="md:col-span-7 bento-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#03e5b7]/10 border border-[#03e5b7]/25 text-[#03e5b7] text-xs font-mono font-bold mb-5">
+              <span>COURT TELEMETRY</span>
+            </div>
+            <h3 class="text-2xl font-extrabold text-white mb-3">Διαδραστικό Shot Chart (Χάρτης Σουτ)</h3>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+              Οπτικοποίηση κάθε εύστοχου και άστοχου σουτ πάνω στο γήπεδο για κάθε αγώνα και για ολόκληρη τη σεζόν. Φιλτράρετε ανά ζώνη (ζωγραφιστό, μέση απόσταση, τρίποντα), περίοδο, ομάδα ή παίκτη και δείτε άμεσα την κατανομή πόντων (2P / 3P / FT).
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs font-mono">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[#03e5b7]">Ζωγραφιστό</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-sky-400">Μέση Απόσταση</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[#ff6d00]">Τρίποντα &amp; Γωνίες</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300">Φίλτρα Περιόδου</span>
+          </div>
+        </div>
+
+        <!-- Bento 2: AI Scouting (5 cols) -->
+        <div class="md:col-span-5 bento-card bento-card-orange rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ff6d00]/15 border border-[#ff6d00]/30 text-[#ff6d00] text-xs font-mono font-bold mb-5">
+              <span>AI SCOUTING</span>
+            </div>
+            <h3 class="text-2xl font-extrabold text-white mb-3">On-Device Τακτικές Αναφορές</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-5">
+              Αυτόματη παραγωγή δομημένου scouting report με <strong class="text-white">Gemini Nano (AICore)</strong> απευθείας στη συσκευή όπου υποστηρίζεται, και πλήρη αλγοριθμική ανάλυση σε όλες τις συσκευές Android. Μοιραστείτε το πλάνο αγώνα με ένα πάτημα.
+            </p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-950/70 border border-slate-800/90 text-xs text-slate-300">
+            <span class="text-[#ff6d00] font-bold">Pre-Game Scouting:</span> Κοινοί αντίπαλοι, παίκτες-κλειδιά, προηγούμενες αναμετρήσεις &amp; αδύναμα σημεία.
+          </div>
+        </div>
+
+        <!-- Bento 3: Live & NBA Box Score (4 cols) -->
+        <div class="md:col-span-4 bento-card rounded-3xl p-7">
+          <div class="w-11 h-11 rounded-2xl bg-sky-500/10 border border-sky-500/25 flex items-center justify-center text-sky-400 mb-5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Live Αγώνες &amp; NBA Box Score</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Ζωντανή παρακολούθηση, σκορ ανά περίοδο (Q1–Q4 / OT), γήπεδα, τοπική ώρα και πλήρες box score με ταξινόμηση: λεπτά, 2P/3P/FT, ριμπάουντ, πόντοι από ασίστ, deflections &amp; PIR.
+          </p>
+        </div>
+
+        <!-- Bento 4: Advanced Metrics & Four Factors (4 cols) -->
+        <div class="md:col-span-4 bento-card rounded-3xl p-7">
+          <div class="w-11 h-11 rounded-2xl bg-[#03e5b7]/10 border border-[#03e5b7]/25 flex items-center justify-center text-[#03e5b7] mb-5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Προηγμένα Metrics &amp; Per 40'</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Εναλλαγή σε Μέσους Όρους, Ανά 40 Λεπτά και Σύνολα. Pace, OffRtg, DefRtg, NetRtg, rO-TSI, Hollinger Game Score (GmSc), Usage Rate (USG%), CSI, Clutch &amp; Four Factors.
+          </p>
+        </div>
+
+        <!-- Bento 5: H2H & Leaderboards (4 cols) -->
+        <div class="md:col-span-4 bento-card rounded-3xl p-7">
+          <div class="w-11 h-11 rounded-2xl bg-[#ff6d00]/10 border border-[#ff6d00]/25 flex items-center justify-center text-[#ff6d00] mb-5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">H2H Σύγκριση &amp; Leaderboards</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Σύγκριση Παίκτη vs Παίκτη &amp; Ομάδας vs Ομάδας με 6-axis Radar Chart, rankings (#1–#10), badges επιτευγμάτων και 20+ leaderboards με διαχωρισμό δείγματος.
+          </p>
+        </div>
+
+        <!-- Bento 6: Offline, Glossary, Light/Dark (12 cols) -->
+        <div class="md:col-span-12 bento-card rounded-3xl p-6 sm:p-8">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 divide-y md:divide-y-0 md:divide-x divide-slate-800/80">
+            <div class="pt-2 md:pt-0 md:pr-6">
+              <h4 class="text-base font-bold text-white mb-1.5">Ενσωματωμένο Γλωσσάρι Όρων</h4>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Ξεκάθαρες επεξηγήσεις στα ελληνικά για κάθε στατιστικό δείκτη (TS%, eFG%, PIR, USG%, Four Factors) μέσα από την εφαρμογή.
+              </p>
+            </div>
+            <div class="pt-5 md:pt-0 md:px-6">
+              <h4 class="text-base font-bold text-white mb-1.5">Offline Πρόσβαση &amp; Light / Dark Mode</h4>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Τοπική αποθήκευση δεδομένων και box scores στη βάση Room DB για αστραπιαία περιήγηση εκτός σύνδεσης, σε φωτεινό ή σκούρο θέμα.
+              </p>
+            </div>
+            <div class="pt-5 md:pt-0 md:pl-6">
+              <h4 class="text-base font-bold text-white mb-1.5">Μηδέν Λογαριασμοί &amp; Ads</h4>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                Άμεση χρήση χωρίς εγγραφή, χωρίς διαφημίσεις και με πλήρη διαφάνεια στην <a href="https://boxlab.gr/privacy-tripledouble" target="_blank" rel="noopener noreferrer" class="text-[#03e5b7] hover:underline">Πολιτική Απορρήτου</a>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 6-SCREEN INTERACTIVE GALLERY -->
+  <section id="screens" class="py-24 bg-[#0a0f1d] border-y border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase tracking-widest text-[#03e5b7]">ΟΘΟΝΕΣ ΕΦΑΡΜΟΓΗΣ</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-2">
+            Περιηγηθείτε σε όλες τις προβολές
+          </h2>
+        </div>
+        <p class="text-sm text-slate-400">
+          Κάντε κλικ σε οποιαδήποτε κάρτα για προβολή σε πλήρες μέγεθος.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+
+        <button type="button" data-lightbox-index="0" class="gallery-card bento-card rounded-3xl p-4 text-left group cursor-pointer focus:outline-none">
+          <div class="w-full aspect-[9/16] rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 mb-4">
+            <img src="assets/screen_shotchart.jpg" alt="Shot Chart" class="w-full h-full object-cover" loading="lazy">
+          </div>
+          <span class="text-[11px] font-mono font-bold text-[#03e5b7] uppercase">01 • Shot Chart</span>
+          <h3 class="text-base font-bold text-white mt-0.5">Χάρτης Σουτ &amp; Ζώνες</h3>
+          <p class="text-xs text-slate-400 mt-1">Εύστοχα/άστοχα σουτ στο παρκέ και κατανομή πόντων ανά περίοδο και ζώνη.</p>
+        </button>
+
+        <button type="button" data-lightbox-index="1" class="gallery-card bento-card rounded-3xl p-4 text-left group cursor-pointer focus:outline-none">
+          <div class="w-full aspect-[9/16] rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 mb-4">
+            <img src="assets/screen_live.jpg" alt="Live Match Center" class="w-full h-full object-cover" loading="lazy">
+          </div>
+          <span class="text-[11px] font-mono font-bold text-[#ff6d00] uppercase">02 • Live Match Center</span>
+          <h3 class="text-base font-bold text-white mt-0.5">Ζωντανοί Αγώνες</h3>
+          <p class="text-xs text-slate-400 mt-1">Live σκορ σε πραγματικό χρόνο, γήπεδα διεξαγωγής και πρόσφατα αποτελέσματα.</p>
+        </button>
+
+        <button type="button" data-lightbox-index="2" class="gallery-card bento-card rounded-3xl p-4 text-left group cursor-pointer focus:outline-none">
+          <div class="w-full aspect-[9/16] rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 mb-4">
+            <img src="assets/screen_comparison.jpg" alt="Σύγκριση Παικτών H2H" class="w-full h-full object-cover" loading="lazy">
+          </div>
+          <span class="text-[11px] font-mono font-bold text-sky-400 uppercase">03 • Head-to-Head</span>
+          <h3 class="text-base font-bold text-white mt-0.5">Σύγκριση Παικτών &amp; Ομάδων</h3>
+          <p class="text-xs text-slate-400 mt-1">Άμεση αντιπαραβολή ποσοστών ευστοχίας, Dean Oliver Four Factors και A/TO.</p>
+        </button>
+
+        <button type="button" data-lightbox-index="3" class="gallery-card bento-card rounded-3xl p-4 text-left group cursor-pointer focus:outline-none">
+          <div class="w-full aspect-[9/16] rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 mb-4">
+            <img src="assets/screen_team_stats.jpg" alt="Αναλυτικά Στατιστικά Ομάδας" class="w-full h-full object-cover" loading="lazy">
+          </div>
+          <span class="text-[11px] font-mono font-bold text-[#03e5b7] uppercase">04 • Team Analytics</span>
+          <h3 class="text-base font-bold text-white mt-0.5">Προφίλ &amp; Ευστοχία Ομάδας</h3>
+          <p class="text-xs text-slate-400 mt-1">Πλήρης εικόνα ομάδας με 2P/3P/FT, πηγές πόντων, ρόστερ και αγώνες.</p>
+        </button>
+
+        <button type="button" data-lightbox-index="4" class="gallery-card bento-card rounded-3xl p-4 text-left group cursor-pointer focus:outline-none">
+          <div class="w-full aspect-[9/16] rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 mb-4">
+            <img src="assets/screen_standings.jpg" alt="Βαθμολογίες" class="w-full h-full object-cover" loading="lazy">
+          </div>
+          <span class="text-[11px] font-mono font-bold text-[#ff6d00] uppercase">05 • Standings</span>
+          <h3 class="text-base font-bold text-white mt-0.5">Βαθμολογίες &amp; Φόρμα</h3>
+          <p class="text-xs text-slate-400 mt-1">Πίνακες κατάταξης ανά κατηγορία και όμιλο με ένδειξη W/L φόρμας.</p>
+        </button>
+
+        <button type="button" data-lightbox-index="5" class="gallery-card bento-card rounded-3xl p-4 text-left group cursor-pointer focus:outline-none">
+          <div class="w-full aspect-[9/16] rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 mb-4">
+            <img src="assets/screen_results.jpg" alt="Πρόσφατα Αποτελέσματα" class="w-full h-full object-cover" loading="lazy">
+          </div>
+          <span class="text-[11px] font-mono font-bold text-sky-400 uppercase">06 • Results</span>
+          <h3 class="text-base font-bold text-white mt-0.5">Αποτελέσματα &amp; Αγωνιστικές</h3>
+          <p class="text-xs text-slate-400 mt-1">Όλα τα τελικά σκορ οργανωμένα ανά αγωνιστική με γρήγορο φιλτράρισμα.</p>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- DYNAMIC RELEASE NOTES & AUTO-UPDATE SECTION -->
+  <section id="changelog" class="py-24 relative">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+        <!-- Live Changelog Card -->
+        <div class="lg:col-span-7 bento-card rounded-3xl p-7 sm:p-9 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+              <div>
+                <span class="text-xs font-mono font-bold uppercase tracking-widest text-[#03e5b7]">ΑΥΤΟΜΑΤΟΣ ΣΥΓΧΡΟΝΙΣΜΟΣ RELEASES</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">
+                  Τελευταία Έκδοση <span class="badge-version-text font-mono text-[#03e5b7]">v0.9.2</span>
+                </h2>
+              </div>
+              <span class="release-date-text text-xs font-mono px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300">22 Νοε 2026</span>
+            </div>
+
+            <div id="latestReleaseNotes" class="space-y-3 bg-slate-950/60 border border-slate-800/80 rounded-2xl p-5 mb-6">
+              <h4 class="text-sm font-bold text-[#03e5b7] uppercase tracking-wider">Σημειώσεις Έκδοσης</h4>
+              <ul class="space-y-2 text-sm text-slate-300">
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#03e5b7] mt-2 flex-shrink-0"></span>
+                  <span>Βελτιστοποίηση του UI σε οθόνες χαμηλής, μεσαίας και υψηλής ανάλυσης.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#03e5b7] mt-2 flex-shrink-0"></span>
+                  <span>Βελτιώσεις σε στοιχεία διεπαφής και σταθερότητα απόκρισης.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="#" class="btn-download-apk inline-flex items-center gap-2 bg-[#03e5b7] hover:bg-[#34f5cd] text-slate-950 font-extrabold text-sm px-5 py-3 rounded-xl transition-all">
+              <span>Λήψη <span class="apk-filename-text font-mono text-xs">triple-double-v0.9.2-github.apk</span></span>
+            </a>
+            <a href="#" class="btn-view-releases inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-sm px-5 py-3 rounded-xl transition-colors">
+              <span>Ιστορικό Εκδόσεων</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- In-App Auto-Updater Info -->
+        <div class="lg:col-span-5 bento-card bento-card-orange rounded-3xl p-7 sm:p-9 flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ff6d00]/15 border border-[#ff6d00]/30 text-[#ff6d00] text-xs font-mono font-bold mb-5">
+              <span>IN-APP GITHUB UPDATER</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-white mb-3">
+              Αυτόματες ενημερώσεις &amp; έλεγχος υπογραφής
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-5">
+              Η έκδοση GitHub του <strong class="text-white">Triple Double Analytics</strong> ελέγχει αυτόματα τα Releases του repository και σας ειδοποιεί μέσα από την εφαρμογή μόλις κυκλοφορήσει νέα έκδοση.
+            </p>
+            <ul class="space-y-3 text-xs sm:text-sm text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-[#03e5b7] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                </svg>
+                <span>Κρυπτογραφικός έλεγχος υπογραφής (Signing Certificate check) πριν την εγκατάσταση κάθε update.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-[#03e5b7] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                </svg>
+                <span>Ατομική λήψη αρχείου και διατήρηση όλων των τοπικών δεδομένων &amp; προτιμήσεων.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+            <span>Αποθετήριο: <code class="text-slate-200 font-mono">boxlab-dev/triple_double_analytics</code></span>
+            <a href="#" class="btn-view-repo text-[#03e5b7] hover:underline font-semibold">Άνοιγμα →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTALLATION GUIDE -->
+  <section id="install" class="py-24 bg-[#0a0f1d] border-y border-slate-800/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-mono font-bold uppercase tracking-widest text-[#03e5b7]">ΟΔΗΓΟΣ ΕΓΚΑΤΑΣΤΑΣΗΣ</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-2">
+          Εγκατάσταση στο Android σε 4 βήματα
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-3">
+          Η διανομή γίνεται απευθείας από το GitHub Releases, χωρίς Google Play Store.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+
+        <div class="bento-card rounded-2xl p-6 flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-[#03e5b7]/15 border border-[#03e5b7]/30 text-[#03e5b7] font-mono font-extrabold flex items-center justify-center flex-shrink-0">01</div>
+          <div>
+            <h3 class="text-base font-bold text-white mb-1.5">Κατεβάστε το APK</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-2.5">
+              Πατήστε «Λήψη APK» για να κατεβάσετε την τελευταία έκδοση (<code class="apk-filename-text text-[#03e5b7] font-mono text-xs">triple-double-v0.9.2-github.apk</code>).
+            </p>
+            <a href="#" class="btn-download-apk text-xs font-bold text-[#03e5b7] hover:underline">Άμεση λήψη αρχείου →</a>
+          </div>
+        </div>
+
+        <div class="bento-card rounded-2xl p-6 flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-[#03e5b7]/15 border border-[#03e5b7]/30 text-[#03e5b7] font-mono font-extrabold flex items-center justify-center flex-shrink-0">02</div>
+          <div>
+            <h3 class="text-base font-bold text-white mb-1.5">Επιτρέψτε την πηγή</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Όταν ανοίξετε το αρχείο, επιλέξτε <strong>Ρυθμίσεις</strong> και ενεργοποιήστε το <em>«Να επιτρέπεται από αυτήν την πηγή»</em> για τον browser ή τα Αρχεία.
+            </p>
+          </div>
+        </div>
+
+        <div class="bento-card rounded-2xl p-6 flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-[#03e5b7]/15 border border-[#03e5b7]/30 text-[#03e5b7] font-mono font-extrabold flex items-center justify-center flex-shrink-0">03</div>
+          <div>
+            <h3 class="text-base font-bold text-white mb-1.5">Εγκατάσταση</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Πατήστε <strong>Εγκατάσταση (Install)</strong>. Το αρχείο είναι υπογεγραμμένο με το επίσημο release keystore της εφαρμογής.
+            </p>
+          </div>
+        </div>
+
+        <div class="bento-card rounded-2xl p-6 flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-[#03e5b7]/15 border border-[#03e5b7]/30 text-[#03e5b7] font-mono font-extrabold flex items-center justify-center flex-shrink-0">04</div>
+          <div>
+            <h3 class="text-base font-bold text-white mb-1.5">Συγχρονισμός Λίγκας</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Ανοίξτε το <strong>Triple Double Analytics</strong> για να συγχρονιστούν οι κατηγορίες, οι ομάδες και οι αγώνες του Commercial League.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Play Protect Banner -->
+      <div class="bg-[#ff6d00]/10 border border-[#ff6d00]/30 rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex items-start gap-3">
+          <svg class="w-6 h-6 text-[#ff6d00] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+          </svg>
+          <div>
+            <h4 class="text-sm font-bold text-white">Προειδοποίηση Google Play Protect σε APK εκτός Play Store</h4>
+            <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+              Επειδή το APK εγκαθίσταται αυτόνομα από το GitHub Releases, το Android μπορεί να εμφανίσει τυπικό μήνυμα ελέγχου. Επιλέξτε με ασφάλεια <em>«Εγκατάσταση ούτως ή άλλως (Install anyway)»</em>.
+            </p>
+          </div>
+        </div>
+        <a href="#" class="btn-download-apk flex-shrink-0 bg-[#ff6d00] hover:bg-[#e65100] text-white font-bold text-sm px-5 py-3 rounded-xl transition-colors">
+          Λήψη APK
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SPECS & PRIVACY -->
+  <section id="specs" class="py-24 relative">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-mono font-bold uppercase tracking-widest text-[#03e5b7]">ΤΕΧΝΙΚΑ ΣΤΟΙΧΕΙΑ</span>
+        <h2 class="text-3xl font-extrabold text-white tracking-tight mt-2">Προδιαγραφές &amp; Διαφάνεια</h2>
+      </div>
+
+      <div class="bento-card rounded-3xl overflow-hidden">
+        <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-800/80 text-sm">
+
+          <div class="p-6 sm:p-8 space-y-4">
+            <div class="flex justify-between items-center py-2 border-b border-slate-800/80">
+              <span class="text-slate-400">Εφαρμογή</span>
+              <span class="font-bold text-white">Triple Double Analytics</span>
+            </div>
+            <div class="flex justify-between items-center py-2 border-b border-slate-800/80">
+              <span class="text-slate-400">Τρέχουσα Έκδοση</span>
+              <span class="font-bold text-[#03e5b7] font-mono badge-version-text">v0.9.2</span>
+            </div>
+            <div class="flex justify-between items-center py-2 border-b border-slate-800/80">
+              <span class="text-slate-400">Ελάχιστο Android</span>
+              <span class="font-bold text-white font-mono">Android 12 (API 31)+</span>
+            </div>
+            <div class="flex justify-between items-center py-2">
+              <span class="text-slate-400">Target SDK</span>
+              <span class="font-bold text-white font-mono">Android 16 (API 36)</span>
+            </div>
+          </div>
+
+          <div class="p-6 sm:p-8 space-y-4">
+            <div class="flex justify-between items-center py-2 border-b border-slate-800/80">
+              <span class="text-slate-400">Μέγεθος APK</span>
+              <span class="font-bold text-white font-mono apk-size-text">~15 MB</span>
+            </div>
+            <div class="flex justify-between items-center py-2 border-b border-slate-800/80">
+              <span class="text-slate-400">Στοίβα Τεχνολογίας</span>
+              <span class="font-bold text-white">Compose, Room, Hilt, AICore</span>
+            </div>
+            <div class="flex justify-between items-center py-2 border-b border-slate-800/80">
+              <span class="text-slate-400">Διανομή</span>
+              <span class="font-bold text-[#03e5b7]">GitHub Releases (APK)</span>
+            </div>
+            <div class="flex justify-between items-center py-2">
+              <span class="text-slate-400">Πολιτική Απορρήτου</span>
+              <a href="https://boxlab.gr/privacy-tripledouble" target="_blank" rel="noopener noreferrer" class="font-bold text-[#03e5b7] hover:underline">boxlab.gr/privacy-tripledouble</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section id="faq" class="py-24 bg-[#0a0f1d] border-t border-slate-800/80">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-mono font-bold uppercase tracking-widest text-[#03e5b7]">ΣΥΧΝΕΣ ΕΡΩΤΗΣΕΙΣ</span>
+        <h2 class="text-3xl font-extrabold text-white tracking-tight mt-2">Όσα χρειάζεται να γνωρίζετε</h2>
+      </div>
+
+      <div class="space-y-4">
+
+        <div class="faq-item bento-card rounded-2xl overflow-hidden">
+          <button type="button" class="faq-header w-full p-6 text-left flex justify-between items-center focus:outline-none">
+            <span class="text-base font-bold text-white">Λειτουργεί το AI Scouting σε όλα τα κινητά Android;</span>
+            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div class="faq-content">
+            <div class="px-6 pb-6 text-sm text-slate-300 leading-relaxed">
+              Ναι. Σε συσκευές που υποστηρίζουν το <strong>Gemini Nano (AICore)</strong> η αναφορά εμπλουτίζεται τοπικά στη συσκευή, ενώ σε όλες τις υπόλοιπες συσκευές λειτουργεί αυτόματα η αλγοριθμική μηχανή scouting χωρίς ανάγκη σύνδεσης σε εξωτερικό API ή χρεώσεις.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item bento-card rounded-2xl overflow-hidden">
+          <button type="button" class="faq-header w-full p-6 text-left flex justify-between items-center focus:outline-none">
+            <span class="text-base font-bold text-white">Πώς ενημερώνομαι για νέες εκδόσεις της εφαρμογής;</span>
+            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div class="faq-content">
+            <div class="px-6 pb-6 text-sm text-slate-300 leading-relaxed">
+              Η εφαρμογή ελέγχει αυτόματα το GitHub Releases, επαληθεύει κρυπτογραφικά την υπογραφή του νέου APK και σας δίνει δυνατότητα άμεσης ενημέρωσης μέσα από το app. Ταυτόχρονα, αυτή η σελίδα ενημερώνεται αυτόματα με κάθε νέο Release.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item bento-card rounded-2xl overflow-hidden">
+          <button type="button" class="faq-header w-full p-6 text-left flex justify-between items-center focus:outline-none">
+            <span class="text-base font-bold text-white">Είναι δωρεάν και χωρίς λογαριασμό;</span>
+            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div class="faq-content">
+            <div class="px-6 pb-6 text-sm text-slate-300 leading-relaxed">
+              Ναι, είναι 100% δωρεάν, χωρίς διαφημίσεις, χωρίς συνδρομές και χωρίς να απαιτείται δημιουργία λογαριασμού. Μπορείτε να δείτε αναλυτικά την <a href="https://boxlab.gr/privacy-tripledouble" target="_blank" rel="noopener noreferrer" class="text-[#03e5b7] hover:underline">Πολιτική Απορρήτου</a>.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item bento-card rounded-2xl overflow-hidden">
+          <button type="button" class="faq-header w-full p-6 text-left flex justify-between items-center focus:outline-none">
+            <span class="text-base font-bold text-white">Αποτελεί επίσημη εφαρμογή της διοργάνωσης Commercial League;</span>
+            <svg class="faq-chevron w-5 h-5 text-slate-400 transition-transform duration-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div class="faq-content">
+            <div class="px-6 pb-6 text-sm text-slate-300 leading-relaxed">
+              Όχι. Το Triple Double Analytics είναι ανεξάρτητο εργαλείο στατιστικής ανάλυσης και scouting από την BoxLab και δεν αποτελεί επίσημο προϊόν της διοργανώτριας αρχής του Commercial League.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#050810] border-t border-slate-800/80 py-12 text-xs text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+
+        <div class="flex items-center gap-3">
+          <img src="assets/app_icon.png" alt="Triple Double Analytics" class="w-9 h-9 rounded-xl object-cover border border-slate-800">
+          <div>
+            <div class="text-sm font-bold text-white">Triple Double Analytics</div>
+            <p class="text-slate-400">Ανάπτυξη: <span class="text-[#03e5b7] font-semibold">BoxLab</span> • tripledouble.boxlab.gr</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-5">
+          <a href="#features" class="hover:text-white transition-colors">Δυνατότητες</a>
+          <a href="#screens" class="hover:text-white transition-colors">Οθόνες</a>
+          <a href="#install" class="hover:text-white transition-colors">Εγκατάσταση</a>
+          <a href="https://boxlab.gr/privacy-tripledouble" target="_blank" rel="noopener noreferrer" class="hover:text-[#03e5b7] transition-colors">Πολιτική Απορρήτου</a>
+          <a href="#" class="btn-view-releases hover:text-white transition-colors">GitHub Releases</a>
+          <a href="mailto:support@boxlab.gr" class="text-[#03e5b7] hover:underline font-medium">support@boxlab.gr</a>
+        </div>
+
+        <div class="text-center md:text-right max-w-md">
+          <p class="text-slate-300">© 2026 Triple Double Analytics • BoxLab.</p>
+          <p class="text-[11px] text-slate-500 mt-1">
+            Ανεξάρτητη εφαρμογή στατιστικής ανάλυσης και scouting. Δεν αποτελεί επίσημο προϊόν της διοργανώτριας αρχής του Commercial League.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-[100] bg-slate-950/90 backdrop-blur-md items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Προεπισκόπηση οθόνης">
+    <button id="lightboxCloseBtn" type="button" aria-label="Κλείσιμο" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-slate-900 border border-slate-700 text-white hover:border-[#03e5b7] flex items-center justify-center">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+
+    <button id="lightboxPrevBtn" type="button" aria-label="Προηγούμενη" class="hidden sm:flex absolute left-6 w-11 h-11 rounded-full bg-slate-900/90 border border-slate-700 text-white hover:border-[#03e5b7] items-center justify-center">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+      </svg>
+    </button>
+
+    <div class="max-w-md w-full flex flex-col items-center">
+      <div class="w-full max-h-[80vh] aspect-[9/16] rounded-3xl overflow-hidden border border-slate-700/80 shadow-2xl bg-slate-900">
+        <img id="lightboxImg" src="assets/screen_shotchart.jpg" alt="Προεπισκόπηση" class="w-full h-full object-contain">
+      </div>
+      <h3 id="lightboxTitle" class="text-base font-bold text-white mt-4 text-center"></h3>
+      <p id="lightboxDesc" class="text-xs text-slate-400 mt-1 text-center"></p>
+    </div>
+
+    <button id="lightboxNextBtn" type="button" aria-label="Επόμενη" class="hidden sm:flex absolute right-6 w-11 h-11 rounded-full bg-slate-900/90 border border-slate-700 text-white hover:border-[#03e5b7] items-center justify-center">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+</body>
+</html>

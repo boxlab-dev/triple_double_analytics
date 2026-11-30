@@ -1,0 +1,164 @@
+name: Auto Update Site & README on Release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-release-metadata:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Update README and JS fallback with latest APK
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - << 'EOF'
+          import os
+          import re
+          import json
+          import urllib.request
+          from datetime import datetime
+
+          GREEK_MONTHS = {
+              1: "Ιαν", 2: "Φεβ", 3: "Μαρ", 4: "Απρ",
+              5: "Μαΐ", 6: "Ιουν", 7: "Ιουλ", 8: "Αυγ",
+              9: "Σεπ", 10: "Οκτ", 11: "Νοε", 12: "Δεκ"
+          }
+
+          event_path = os.environ.get("GITHUB_EVENT_PATH")
+          repo = os.environ.get("GITHUB_REPOSITORY", "boxlab-dev/triple_double_analytics")
+          token = os.environ.get("GITHUB_TOKEN")
+
+          apk_name = None
+          tag_name = None
+          published_at = None
+
+          if event_path and os.path.exists(event_path):
+              try:
+                  with open(event_path, "r", encoding="utf-8") as f:
+                      event_data = json.load(f)
+                  release = event_data.get("release", {})
+                  tag_name = release.get("tag_name")
+                  published_at = release.get("published_at")
+                  for asset in release.get("assets", []):
+                      name = asset.get("name", "")
+                      if name.lower().endswith(".apk"):
+                          apk_name = name
+                          break
+              except Exception as e:
+                  print("Could not read event payload:", e)
+
+          if not apk_name or not tag_name:
+              headers = {"User-Agent": "GitHub-Action"}
+              if token:
+                  headers["Authorization"] = f"token {token}"
+              url = f"https://api.github.com/repos/{repo}/releases/latest"
+              try:
+                  req = urllib.request.Request(url, headers=headers)
+                  with urllib.request.urlopen(req) as resp:
+                      data = json.loads(resp.read().decode("utf-8"))
+                      tag_name = data.get("tag_name") or tag_name
+                      published_at = data.get("published_at") or published_at
+                      for asset in data.get("assets", []):
+                          name = asset.get("name", "")
+                          if name.lower().endswith(".apk"):
+                              apk_name = name
+                              break
+              except Exception as e:
+                  print("API fetch failed:", e)
+
+          if not tag_name:
+              tag_name = "v0.9.2"
+          clean_tag = tag_name if tag_name.startswith("v") else f"v{tag_name}"
+
+          if not apk_name:
+              apk_name = f"triple-double-{clean_tag}-github.apk"
+
+          formatted_date = None
+          if published_at:
+              try:
+                  dt = datetime.fromisoformat(published_at.replace("Z", "+00:00"))
+                  formatted_date = f"{dt.day} {GREEK_MONTHS[dt.month]} {dt.year}"
+              except Exception as e:
+                  print("Date parse skipped:", e)
+
+          # 1. Update README.md
+          readme_file = "README.md"
+          if os.path.exists(readme_file):
+              with open(readme_file, "r", encoding="utf-8") as f:
+                  readme = f.read()
+
+              readme = re.sub(
+                  r"https://github\.com/[^/]+/[^/]+/releases/latest/download/[^\s\"'>\)]+\.apk",
+                  f"https://github.com/{repo}/releases/latest/download/{apk_name}",
+                  readme
+              )
+              readme = re.sub(
+                  r"https://img\.shields\.io/badge/Download-APK%20\([^)]+\)",
+                  f"https://img.shields.io/badge/Download-APK%20({clean_tag})",
+                  readme
+              )
+              readme = re.sub(
+                  r"Κατεβάστε το \[[^\]]+\.apk\]",
+                  f"Κατεβάστε το [{apk_name}]",
+                  readme
+              )
+
+              with open(readme_file, "w", encoding="utf-8") as f:
+                  f.write(readme)
+
+          # 2. Update js/main.js fallback defaults
+          js_file = "js/main.js"
+          if os.path.exists(js_file):
+              with open(js_file, "r", encoding="utf-8") as f:
+                  js = f.read()
+
+              js = re.sub(
+                  r'defaultVersion:\s*"[^"]+"',
+                  f'defaultVersion: "{clean_tag}"',
+                  js
+              )
+              js = re.sub(
+                  r'defaultApkName:\s*"[^"]+"',
+                  f'defaultApkName: "{apk_name}"',
+                  js
+              )
+              if formatted_date:
+                  js = re.sub(
+                      r'defaultDate:\s*"[^"]+"',
+                      f'defaultDate: "{formatted_date}"',
+                      js
+                  )
+
+              with open(js_file, "w", encoding="utf-8") as f:
+                  f.write(js)
+
+          print(f"Processed release: tag={clean_tag}, apk={apk_name}, date={formatted_date}")
+          EOF
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet README.md js/main.js; then
+            echo "No changes in README.md or js/main.js"
+          else
+            git add README.md js/main.js
+            git commit -m "Auto-update release metadata [skip ci]"
+            git push origin ${{ github.event.repository.default_branch }}
+          fi
